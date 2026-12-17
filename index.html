@@ -1,46 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dickson+</title>
-<meta name="description" content="Dickson+ is a private, invite-only family media and photo system run on a home server.">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         background: #0b0e14; color: #e6e8ee; line-height: 1.6; }
-  main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
-  .mark { font-size: 0.8rem; letter-spacing: 0.35em; color: #f5c542; font-weight: 700; }
-  h1 { font-size: 2.4rem; margin: 0.4rem 0 1rem; letter-spacing: -0.02em; }
-  h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
-  p, li { color: #c3c8d4; }
-  ul { padding-left: 1.2rem; }
-  a { color: #f5c542; }
-  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #222838; font-size: 0.85rem; color: #8a91a3; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dickson+ Ecosystem</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      --bg-dark: #0d1118;
+      --surface: rgba(24, 30, 42, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f4f6fa;
+      --muted: #a3b1c6;
+      --gold: #f8dfa0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(212, 163, 89, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(78, 114, 152, 0.24), transparent 48%),
+        linear-gradient(155deg, #161b24 0%, #0d1118 52%, #121722 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .crest {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #2b4c7e, #09111e);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+    }
+    .intro {
+      color: #d6deeb;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+    .apps {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .app-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .app-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .app-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer a:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      .container { padding: 28px 20px; border-radius: 22px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <div class="mark">DICKSON+</div>
-  <h1>A private home for our family's photos and media</h1>
-  <p>Dickson+ is a small, private set of apps that one family runs on its own home server. It is invite-only:
-     there are no public sign-ups, no ads and nothing for sale.</p>
+  <main class="container">
+    <header class="brand">
+      <div class="crest">D+</div>
+      <div>
+        <h1>Dickson+ Ecosystem</h1>
+        <div class="subtitle"><span class="dot"></span> Private Family Platform</div>
+      </div>
+    </header>
 
-  <h2>What it includes</h2>
-  <ul>
-    <li><strong>D Family &amp; Friends (DPhotos)</strong>: a shared photo and video album for invited family and friends.</li>
-    <li><strong>Dickson+</strong>: a home media library for the household.</li>
-  </ul>
+    <p class="intro">
+      Dickson+ is a private, invite-only collection of home applications built exclusively for family and invited friends to share memories, enjoy media together, and host game nights.
+    </p>
 
-  <h2>Google Photos backup</h2>
-  <p>With the account owner's permission, DPhotos can copy selected photos into an album it creates in that
-     owner's own Google Photos account, as a backup. It does not read, change or delete anything else in
-     the Google Photos library. See the <a href="privacy.html">privacy policy</a> for details.</p>
+    <section class="apps">
+      <div class="app-card">
+        <h2>D Family &amp; Friends</h2>
+        <p>Private, invite-only photo and video sharing with custom albums, slideshows, reactions, comments, and optional Google Photos saving.</p>
+      </div>
+      <div class="app-card">
+        <h2>Dickson+ Home Theater</h2>
+        <p>A custom living-room media experience for organizing and streaming our family movie and TV collection across home devices.</p>
+      </div>
+      <div class="app-card">
+        <h2>The Dickson Room</h2>
+        <p>A dedicated home entertainment app for family karaoke, trivia nights, and bingo games.</p>
+      </div>
+    </section>
 
-  <footer>
-    Dickson+ is a personal family project, not a commercial service. &middot; <a href="privacy.html">Privacy policy</a>
-  </footer>
-</main>
+    <footer class="footer">
+      <span>&copy; 2026 Dickson+ Ecosystem &middot; Private Family Use</span>
+      <a href="/privacy.html">Privacy Policy</a>
+    </footer>
+  </main>
 </body>
 </html>
